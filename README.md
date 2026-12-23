@@ -27,8 +27,8 @@ This repository hosts the production build of *Bug's-Eye Wild* — a fully proce
 ## Technical notes
 
 - Renderer: Three.js r170, WebGL 2, `EffectComposer` with MSAA 4× HalfFloat targets.
-- Optics: custom `MacroDofPass` (40-tap golden-angle gather, interleaved-gradient noise, foreground bleed rejection), UnrealBloom, OutputPass (ACES Filmic + sRGB), custom film pass (CA, vignette, grain, split-tone, tint).
-- Five grading palettes drive procedural sky/clouds/stars, lights, fog, PMREM environment maps, exposure, bloom, DOF aperture and film grade.
+- Optics: custom foreground-only `MacroDofPass` — only fragments closer than the focal plane get a circle of confusion (40-tap golden-angle gather, interleaved-gradient noise, highlight weighting); everything at or beyond focus (midground, distant meadow, forest edge, canopy, sky, stars) has a zero blur radius and stays pixel-sharp. Plus UnrealBloom, OutputPass (ACES Filmic + sRGB), custom film pass (CA, vignette, grain, split-tone, tint).
+- Five grading palettes drive procedural sky/clouds/stars, lights, aerial-perspective fog, PMREM environment maps, exposure, bloom, foreground DOF aperture and film grade. Distant scenery is never blurred; 1024² fine-leaf canopy atlases, understory shrubs and crisper bark keep the now-sharp background readable.
 - Fully procedural audio: filtered wind, synthesized birds, crickets and a low drone pad.
 - Type: Noto Serif SC, Manrope and Cormorant Garamond via `@fontsource` (SIL OFL 1.1), bundled offline.
 - Deterministic still URLs: `?chapter=leaf&p=0.43&t=10.75&freeze=1&skipintro=1&dpr=1&adaptive=0`; `window.__app.seek(chapter, p, t)`, `seekFrame(frame, fps)`, `state()`, `probe(name)`.
@@ -38,5 +38,5 @@ This repo is a build-only publishing repo: `index.html`, `assets/`, `og-cover.jp
 
 ## Notes
 
-- "Photoreal-leaning" means photographic lighting, optics and dense procedural detail; a few sizes are deliberately exaggerated for bug-scale readability and copy numbers match generated counts.
+- "Photoreal-leaning" means photographic lighting, optics and dense procedural detail; a few sizes are deliberately exaggerated for bug-scale readability and copy numbers match generated counts. Frame edges can show slight foreground softness, but the background and all distant scenery stay sharp by design.
 - Verified in Edge/ANGLE on Windows: build passes; entry, chapter switches, pause/resume, look drag, reset, wheel zoom, labels, sound, cross-chapter timeline scrubbing, keyboard chapter change and UI hide/show; no console errors or 404s.
